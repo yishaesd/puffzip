@@ -1,0 +1,15 @@
+IMPORTS
+ KERNEL32.CreateDirectoryW
+ KERNEL32.GetFileAttributesW
+ KERNEL32.CreateFileW
+ KERNEL32.WriteFile
+ KERNEL32.CloseHandle
+ KERNEL32.DeleteFileW
+ KERNEL32.RemoveDirectoryW
+ KERNEL32.ExitProcess
+ USER32.MessageBoxW
+ SHELL32.SHGetFolderPathW
+ SHELL32.ShellExecuteW
+ OLE32.CoInitializeEx
+ OLE32.CoUninitialize
+ OLE32.CoCreateInstance

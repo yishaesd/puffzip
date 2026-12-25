@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#faf9f4">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon.svg">
+<meta name="apple-mobile-web-app-title" content="反向压缩机">
+<meta name="mobile-web-app-capable" content="yes">
+<title>膨膨 ZIP · 反向压缩机</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="zip.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="folder" viewBox="0 0 42 40"><path d="M3 10Q3 5 8 5H16L21 10H34Q39 10 39 15V30Q39 35 34 35H8Q3 35 3 30Z" fill="#ffda48" stroke-width="2.7"/><path d="M3 16H39" stroke-width="2.6"/><path d="M13 22V24M29 22V24M18 25Q21 30 24 25" stroke-width="2.7"/></symbol>
+ <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4 2.8q-1 .4-1 1.8M12 17h.01"/></symbol>
+ <symbol id="code" viewBox="0 0 24 24"><path d="M6.5 6.5 1 12l5.5 5.5M17.5 6.5 23 12l-5.5 5.5M14 4l-4 16"/></symbol>
+ <symbol id="lock" viewBox="0 0 24 24"><path d="M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></symbol>
+ <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12H19M12 5V19" stroke-width="2.6"/></symbol>
+ <symbol id="cross" viewBox="0 0 24 24"><path d="M6 6L18 18M6 18 18 6"/></symbol>
+ <symbol id="file" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5z" fill="#ffe374"/><path d="M14 2v6h5M9 12h6M9 16h4"/></symbol>
+ <symbol id="pack" viewBox="0 0 24 24"><path d="M2 6.5 12 2l10 4.5v11L12 22 2 17.5zM2 6.5 12 11l10-4.5M12 11v11M7 4.25l10 4.5V13"/></symbol>
+</svg>
+<header>
+ <div class="brand"><svg><use href="#folder"/></svg>PuffZip</div>
+ <nav><a download href="PuffZip.zip"><svg><use href="#code"/></svg>项目源码</a><button id="info"><svg><use href="#help"/></svg>工作原理</button></nav>
+</header>
+<main>
+ <h1><span>反向</span>压缩机</h1>
+ <p class="intro">越压越大，解压后原样取回。</p>
+ <section class="tool">
+  <div id="drop">
+   <input type="file" multiple hidden id="input">
+   <div id="empty">
+    <svg class="sky" viewBox="0 0 430 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+     <g fill="#fff" opacity=".9">
+     <path d="M-10 98q14-20 32-17c5-33 54-34 60 1q26-2 33 16Z"/>
+     <path d="M316 64q7-21 26-19c6-29 48-29 54 1q22-3 35 18Z"/>
+     <path d="M342 198q6-17 26-16c7-25 40-29 53 1l27 15Z"/>
+     <path d="M-20 224q8-22 31-19 17-36 46-3 22-4 31 22Z"/>
+     </g>
+    </svg>
+    <svg class="mascot" viewBox="0 0 300 212" role="img" aria-label="飘起来的拉链文件夹">
+     <ellipse cx="151" cy="195" rx="63" ry="6" fill="#7aaeda" opacity=".42"/>
+     <g class="float" stroke="#201e1a" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+      <g fill="#fff">
+       <path d="M54 118Q82 142 108 115" fill="none" stroke-width="7"/>
+       <path d="M59 126Q45 138 31 125Q22 116 29 112Q21 96 33 98Q34 83 44 91L51 103Q55 90 62 98Q68 115 59 126Z"/>
+       <path d="m33 98 5 9m-9 5 7 5m15-14q-7 5-4 11" fill="none" stroke-width="2.4"/>
+       <path d="M211 98Q248 109 257 73" fill="none" stroke-width="7"/>
+       <path d="M250 84Q232 72 239 61Q246 53 250 65L254 48Q258 36 266 43Q269 46 266 54Q278 43 281 54Q282 58 277 64Q287 66 280 76Q269 92 250 84Z"/>
+       <path d="m266 54-4 9m15 1-6 6m-21-5q7 1 9 10" fill="none" stroke-width="2.4"/>
+      </g>
+      <g transform="rotate(-9 150 105)">
+       <path d="M110 139Q102 160 87 158M184 144Q196 163 211 159" fill="none" stroke-width="8"/>
+       <path d="M95 153Q76 130 69 148Q65 158 86 171Q94 176 100 161Z M203 154Q222 135 228 151Q232 160 211 172Q202 175 199 161Z" fill="#242322"/>
+       <path d="M73 147q-2 8 15 18m134-17q4 6-11 17" fill="none" stroke="#fff" stroke-width="2.7"/>
+       <path d="M73 79Q66 39 90 35L121 33Q130 33 143 50L196 48Q221 47 224 78L224 132L78 121Z" fill="#f7a72b"/>
+       <path d="M88 67L86 52 203 40 209 76" fill="#fff"/>
+       <path d="M84 66L91 41 194 55 193 72" fill="#fffdf6"/>
+       <path d="M73 74C77 58 91 55 113 56Q150 53 192 58Q231 59 232 93Q236 123 224 143C215 162 175 160 146 161Q90 161 77 147C64 135 64 94 73 74Z" fill="#ffdb45"/>
+       <path d="M71 102Q74 148 110 149Q199 155 216 136Q227 129 230 103Q234 154 207 155Q158 163 100 157Q63 154 71 102" fill="#f8af29" stroke="none"/>
+       <path d="M75 77Q119 63 226 80" stroke-width="6" fill="none"/>
+       <path d="M76 77Q119 63 225 80" stroke="#fff7cf" stroke-width="3.5" stroke-dasharray="2 6" stroke-linecap="butt" fill="none"/>
+       <path d="m198 77 1 16q0 4 5 4l6-1q4-1 2-5l-7-15Z" fill="#f9f8ef" stroke-width="3"/>
+       <path d="m205 89 1 2"/>
+       <path d="M80 94q0-7 6-9M91 63l15-1" stroke="#fff7ca" stroke-width="5" fill="none"/>
+       <g fill="#201e1a" stroke="none"><ellipse cx="119" cy="107" rx="5" ry="8"/><ellipse cx="184" cy="107" rx="5" ry="8"/></g>
+       <g fill="#ff9070" stroke="none"><ellipse cx="109" cy="119" rx="10" ry="5"/><ellipse cx="194" cy="119" rx="10" ry="5"/></g>
+       <path d="M137 113Q152 118 166 113Q163 132 151 132Q140 132 137 113Z" fill="#271f1d" stroke-width="3"/>
+       <path d="M142 123Q151 118 161 124Q151 139 142 123Z" stroke="none" fill="#ff9084"/>
+      </g>
+     </g>
+    </svg>
+    <h2>拖放文件到这里</h2>
+    <p>支持任意格式，可同时选择多个文件</p>
+    <button class="choose" id="pick"><svg><use href="#plus"/></svg>选择文件</button>
+    <button class="sample" id="demo">试用示例文件</button>
+   </div>
+   <div id="selection" hidden>
+    <div class="row"><h2 id="count"></h2><button id="clear">清空</button></div>
+    <ul id="files"></ul>
+    <button id="add"><svg><use href="#plus"/></svg>继续添加</button>
+   </div>
+  </div>
+  <div class="settings">
+   <h2>膨胀倍率</h2>
+   <div id="modes" role="group" aria-label="膨胀倍率">
+    <button aria-pressed="true">2×</button><button aria-pressed="false">3×</button><button aria-pressed="false">5×</button><button aria-pressed="false">10×</button>
+   </div>
+   <div class="stats" aria-live="polite">
+    <div class="row"><span>原始大小</span><b id="before">0 B</b></div>
+    <div class="rail"><div id="bar1"></div></div>
+    <div class="row"><span id="outTitle">预计压缩后</span><b id="after">0 B</b></div>
+    <div class="rail"><div id="bar2"></div></div>
+    <div class="row gain"><span>增加体积</span><b id="gain">+0 B</b></div>
+   </div>
+   <div id="action">
+    <button class="primary" id="go"><svg><use href="#pack"/></svg><span id="label">开始反向压缩</span></button>
+    <a class="primary" id="save" hidden download><svg><use href="#pack"/></svg>下载 ZIP</a>
+    <p id="msg" role="status">输出格式 ZIP · 最大 256 MiB</p>
+   </div>
+  </div>
+ </section>
+ <p class="private"><svg><use href="#lock"/></svg>文件仅在本机处理，不会上传到服务器</p>
+</main>
+<dialog>
+ <div class="row"><h2>工作原理</h2><button id="close" aria-label="关闭"><svg><use href="#cross"/></svg></button></div>
+ <p>膨膨 ZIP 把原文件按原样写进 ZIP，再插入一串空的 DEFLATE 数据块。每块占 5 字节，解压时输出 0 字节。剩下不足 5 字节的差额用 ZIP 注释补齐。</p>
+ <p>倍率按所选文件的总字节数计算。极小文件和空文件会受 ZIP 头部大小影响，页面会显示实际结果。解压后只有原文件，重名文件会自动编号。</p>
+ <p>最多 100 个文件，成品上限 256 MiB。若解压工具对大量空块有限制，可换用其他标准 ZIP 解压工具。</p>
+</dialog>
+</body>
+</html>

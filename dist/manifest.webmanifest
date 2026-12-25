@@ -1,0 +1,15 @@
+{
+  "name":"PuffZip 反向压缩机",
+  "short_name":"反向压缩机",
+  "description":"把文件打包成更大的 ZIP，所有处理都在本机完成。",
+  "lang":"zh-CN",
+  "display":"standalone",
+  "start_url":"./index.html",
+  "scope":"./",
+  "background_color":"#faf9f3",
+  "theme_color":"#faf9f3",
+  "icons":[
+    {"src":"icon-192.png","sizes":"192x192","type":"image/png"},
+    {"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}
+  ]
+}
